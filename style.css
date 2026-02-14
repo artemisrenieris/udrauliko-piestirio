@@ -1,0 +1,162 @@
+:root {
+  --bg: #edf3fa;
+  --panel: #ffffff;
+  --line: #ced9e8;
+  --text: #13233f;
+  --accent: #0b7285;
+  --accent2: #e76f51;
+  --fluid: #6bb7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 0% 0%, #f6faff 0%, var(--bg) 58%, #e2ebf7 100%);
+}
+
+.top-copyright {
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4e617f;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 72%);
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 390px) 1fr;
+  gap: 1rem;
+  padding: 0.9rem;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 8px 22px rgb(13 38 76 / 10%);
+}
+
+.controls {
+  padding: 1rem;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.26rem;
+}
+
+label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.toggle-btn {
+  border: 0;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 0.55rem 0.7rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.toggle-btn.on {
+  background: #2a9d8f;
+}
+
+.measurements {
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.measurements h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+}
+
+.measurements p {
+  margin: 0.3rem 0;
+  font-size: 0.94rem;
+}
+
+.status {
+  font-weight: 800;
+  color: #1d3557;
+}
+
+.sim-area {
+  padding: 0.75rem;
+  display: grid;
+  grid-template-rows: auto;
+  gap: 0.72rem;
+}
+
+#simCanvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 980 / 560;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f9fcff 0%, #edf2f9 100%);
+}
+
+.formula-box {
+  border: 1px solid #bfd0e7;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  background: rgb(255 255 255 / 90%);
+  margin-top: 0.25rem;
+}
+
+.formula-box p {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.formula-box h2 {
+  margin: 0.55rem 0 0.35rem;
+  font-size: 1.03rem;
+}
+
+.formula-box .highlight {
+  color: #9b2226;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-area {
+    order: 1;
+  }
+
+  .controls {
+    order: 2;
+  }
+}

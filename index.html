@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Υδραυλικό Πιεστήριο</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-copyright">© 2026 Artemis Renieris. All rights reserved.</header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h1>Υδραυλικό Πιεστήριο</h1>
+
+        <label for="forceSlider">Εφαρμοζόμενη δύναμη F₁: <span id="forceValue">120</span> N</label>
+        <input id="forceSlider" type="range" min="20" max="1000" step="10" value="120" />
+
+        <label for="area1Slider">Εμβαδόν μικρού εμβόλου A₁: <span id="area1Value">2.0</span> cm²</label>
+        <input id="area1Slider" type="range" min="2" max="8" step="0.1" value="2.0" />
+
+        <label for="area2Slider">Εμβαδόν μεγάλου εμβόλου A₂: <span id="area2Value">20.0</span> cm²</label>
+        <input id="area2Slider" type="range" min="5" max="30" step="0.5" value="20.0" />
+        <button id="markersBtn" type="button" class="toggle-btn">Αρχική/Τελική: Off</button>
+
+        <div class="formula-box">
+          <p>Αρχή Pascal: <strong>p₁ = p₂</strong> ⇒ <strong>F₁/A₁ = F₂/A₂</strong></p>
+          <p class="highlight">Πολλαπλασιασμός δύναμης: <span id="gainText">F₂ = F₁ × (A₂/A₁)</span></p>
+          <h2>Μετρήσεις</h2>
+          <p>Πίεση στο υγρό p = F₁/A₁: <span id="pressureValue">-</span> Pa</p>
+          <p>Λόγος επιφανειών A₂/A₁: <span id="ratioValue">-</span></p>
+          <p>Δύναμη στο μεγάλο έμβολο F₂: <span id="force2Value">-</span> N</p>
+        </div>
+      </section>
+
+      <section class="panel sim-area">
+        <canvas id="simCanvas" width="980" height="560" aria-label="Υδραυλικό πιεστήριο"></canvas>
+      </section>
+    </main>
+
+    <script src="sim.js"></script>
+  </body>
+</html>
